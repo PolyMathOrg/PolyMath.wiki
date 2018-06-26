@@ -1,0 +1,166 @@
+if you have some data and want to estimate its density without making assumptions about the form of the underlying distribution, iow if you want a non-parametric estimation you can use KernelSmoothedDensity. you could also use a histogram, but this has the drawback that the density of a histogram is not continuous and rough, a KernelSmoothedDensity is in a way a smoothed continuous histogram.
+let's make an example:
+```Smalltalk
+r:=Random new.
+data:=(Array new:1000)collect: [:x| r next].
+```
+of course we know that these data follow a uniform distribution and knowing this we could construct a very good density, lets do that first:
+```Smalltalk
+h:=DhbHistogram new.
+data do:[:x|h accumulate: x].
+hd:=DhbHistogrammedDistribution histogram: h.
+density:= DhbUniformDistribution from: 0 to: 1."just for comparing purposes"
+b := RTGrapher new.
+ds := RTDataSet new.
+ds noDot.
+ds points: (-0.24 to: 1.24 by:0.002).
+ds y: [:i|hd value: i].
+ds connectColor: (Color gray).
+b add: ds.
+ds := RTDataSet new.
+ds noDot.
+ds points: (-0.24 to: 1.24 by:0.002).
+ds y: [:i|density value: i].
+ds connectColor: (Color black).
+b add: ds.
+b build.
+b view openWithMenu . 
+```
+![kernelsmooth0](wikifiles/ksd0.png)<br>
+this density is very wiggly and its jumps can make it difficult to use. knowing that it follows a uniform distribution we can make of course this:
+```Smalltalk
+ud:= DhbUniformDistribution fromHistogram: h."--> 
+Uniform distribution( 0.0003119453149859619, 0.9943917569412857)"
+```
+a distribution which conforms very well with variable`density` which obviously is "Uniform distribution( 0, 1)".
+
+btw this method to estimate a distribution via `fromHistogram:` is a rather general one implemented for most `DhbProbabilityDensities`, it just estimates the distribution parameters from the histogram parameters, hence it is fast and simple but it does not necessarily work as fine as it works for uniform distributions. in more complicated cases there are `DhbLeastSquareFit` and `DhbMaximumLikelihoodHistogramFit` (see the [Dhb-book](https://github.com/SquareBracketAssociates/NumericalMethods/releases)), or for special fitting procedures one can also use [FunctionFit](https://github.com/SergeStinckwich/SciSmalltalk/wiki/Math-FunctionFit). i have not implemented `KernelSmoothedDensity>>fromHistogram:` because, if one has a DhbHistogram one usually also has the original data, and the result is more exact with the original data, although calculation via a histogram would be faster; perhaps i should also implement `fromHistogram:` for big-sized data, since then calculation via the data will be slow, much slower than the calculation via binned data from the histogram.
+
+after this short digression let us proceed with KernelSmoothedDensity. since we know that the underlying density is **not** continuous, it theoretically does not make sense to make a continuous KernelSmoothedDensity out of it, but i think it is instructive to see how KernelSmoothedDensity deals with the discontinuities of the distribution at 0 and 1. 
+
+hence let us now assume we know **nothing** about the underlying distribution, and lets continue with this nonsense-example and see what we get, when we make a KernelSmoothedDensity out of these data:
+```Smalltalk
+k:=KernelSmoothedDensity fromData: data."--> 
+KernelSmoothedDistribution (dataSize: 1000 kernel: 'normal' 
+                            bandWidth: 0.06597473318785621)"
+```
+with this we can do almost everything, that we can do with a ProbabilityDensity:
+```Smalltalk
+k average.		"--> 0.506225620589324"
+data average.	"--> 0.5062256205893245"
+"they are the same, well, occasionaly there are tiny rounding errors"
+k standardDeviation .	"--> 0.29919801632753457"
+data stdev .				"--> 0.29183349286043725"
+"the standardDeviation of a KernelSmoothedDensity is always a little bit 
+higher than the standardDeviation of the underlying data"
+```
+lets have a look at the density:
+```Smalltalk
+b := RTGrapher new.
+ds := RTDataSet new.
+ds noDot.
+ds points: (-0.24 to: 1.24 by:0.002).
+ds y: [:i|k value: i].
+ds connectColor: (Color blue).
+b add: ds.
+ds := RTDataSet new.
+ds noDot.
+ds points: (-0.24 to: 1.24 by:0.002).
+ds y: [:i|density value: i].
+ds connectColor: (Color black).
+b add: ds.
+b build.
+b view openWithMenu . 
+```
+![kernelsmoothf1](wikifiles/ksd1.png)<br>
+or the cdf:
+```Smalltalk
+b := RTGrapher new.
+ds := RTDataSet new.
+ds noDot.
+ds points: (-0.24 to: 1.24 by:0.02).
+ds y: [:i|k distributionValue: i].
+ds connectColor: (Color blue).
+b add: ds.
+ds := RTDataSet new.
+ds noDot.
+ds points: (-0.24 to: 1.24 by:0.02).
+ds y: [:i|density distributionValue: i].
+ds connectColor: (Color gray).
+b add: ds.
+b build.
+b view openWithMenu . 
+```
+![kernelsmooth2](wikifiles/ksd2.png)<br>
+there are 2 settable parameters in KernelSmoothedDensity: the kernel and the bandwidth.
+the kernel defines the smoothing method and can be set via:
+
+ - `kernel:` which expects a block with a function, whose integral is 1 and for which f(x)=f(-x)
+ - `normal` which sets the kernel to the normal distribution (this is the default)
+ - `epanechnikov` obviously the epanechnikov kernel.
+
+usually different kernels dont make much difference in the result, hence normally you dont need to change the default. but lets see what the difference is in our example: 
+```Smalltalk
+k1:=k copy.
+k1 epanechnikov .
+k1."--> 
+KernelSmoothedDistribution (dataSize: 1000 kernel: 'epanechnikov' 
+                            bandWidth: 0.06597473318785621)"
+b := RTGrapher new.
+ds := RTDataSet new.
+ds noDot.
+ds points: (-0.24 to: 1.24 by:0.02).
+ds y: [:i|k value: i].
+ds connectColor: (Color blue).
+b add: ds.
+ds := RTDataSet new.
+ds noDot.
+ds points: (-0.24 to: 1.24 by:0.02).
+ds y: [:i|k1 value: i].
+ds connectColor: (Color red).
+b add: ds.
+b build.
+b view openWithMenu . 	
+```
+![kernelsmooth3](wikifiles/ksd3.png)<br>
+you see, the kernel doesn't really matter. but if you inspect the red curve carefully you'll see a few sharp bends in it, iow although the density calculated via epanechnikov is continuous, it is not differentiable everywhere. (the reason is that the epanechnikov kernel itself is not differentiable everywhere.)
+
+the bandwidth defines the smoothing intensity. it can be read with `bandWidth` and written by `bandWidth:` or `ruleOfThumbBandWidth`. by default Silverman's rule of thumb is used, which normally works quite well and if you want to change the bandwidth you can use the default number as a starting point. let's see, how changing the bandwidth, changes the result.
+```Smalltalk
+k bandWidth ."--> 0.06597473318785621"
+k1:=k copy.
+k1 bandWidth: 0.09.
+k2:=k copy.
+k2 bandWidth: 0.045.
+k2."--> 
+KernelSmoothedDistribution (dataSize: 1000 kernel: 'normal' bandWidth: 0.045)"
+b := RTGrapher new.
+ds := RTDataSet new.
+ds noDot.
+ds points: (-0.24 to: 1.24 by:0.02).
+ds y: [:i|k value: i].
+ds connectColor: (Color blue).
+b add: ds.
+ds := RTDataSet new.
+ds noDot.
+ds points: (-0.24 to: 1.24 by:0.02).
+ds y: [:i|k1 value: i].
+ds connectColor: (Color red).
+b add: ds.
+ds := RTDataSet new.
+ds noDot.
+ds points: (-0.24 to: 1.24 by:0.02).
+ds y: [:i|k2 value: i].
+ds connectColor: (Color green).
+b add: ds.
+ds := RTDataSet new.
+ds noDot.
+ds points: (-0.24 to: 1.24 by:0.002).
+ds y: [:i|density value: i].
+ds connectColor: (Color black).
+b add: ds.
+b build.
+b view openWithMenu . 
+```
+![kernelsmooth41](wikifiles/ksd4.png)<br>
+i'd say, the blue default bandwidth is actually quite good. well, this is what you get if you smooth a discontinuous density with such big jumps as a uniform density.
