@@ -6,10 +6,12 @@ lets put that into a block:
 ```Smalltalk
 f:=[:x|x exp / ((x sin raisedToInteger: 3) +(x cos raisedToInteger: 3))sqrt]. 
 ```
-a dual number can consist of a value and its derivative. if we want to know the value of *f'* at *x* = 1.5 we construct a `DualNumber` this way, as the derivative of the identity function is 1:
+a dual number can consist of a value and its derivative. if we want to know the value of *f'* at *x* = 1.5 we construct a `PMDualNumber` this way, as the derivative of the identity function is 1:
+
 ```Smalltalk
 anX:= PMDualNumber value: 1.5 eps:1.
-f value:anX.```
+f value:anX.
+```
 
 Hence f(1.5) is 4.497780053946163, lets check that:
 
