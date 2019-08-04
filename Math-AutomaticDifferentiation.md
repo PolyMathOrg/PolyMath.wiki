@@ -2,7 +2,8 @@ A short introduction to the use of dual numbers and hyper-dual numbers in automa
 
 Lets say we want to calc the first derivative at several points of this function:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f(*x*) = e<sup>*x*</sup> / ( sin(*x*)<sup>3</sup> + cos(*x*)<sup>3</sup> )<sup>1/2</sup><br>
-lets put that into a block:
+
+Lets put that into a block:
 ```Smalltalk
 f:=[:x|x exp / ((x sin raisedToInteger: 3) +(x cos raisedToInteger: 3))sqrt]. 
 ```
