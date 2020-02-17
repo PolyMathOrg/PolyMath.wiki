@@ -58,7 +58,7 @@ ds x: #yourself.
 ds connectColor: (Color red).
 b add: ds.
 b build.
-b view openWithMenu .
+b view openWithMenu
 ```
 the yellow normaldistribution curve is indeed nicely covered by the red derivative curve.<br>
 ![AutomMaticDiff1](wikifiles/AutomaticDiff1.png)<br>
