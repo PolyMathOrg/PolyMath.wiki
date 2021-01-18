@@ -3,14 +3,14 @@ The following code shows how to obtain the numerical solution of a simple one-di
 ```smalltalk
 |dt system stepper solver| 
 dt := 0.1. 
-system := ExplicitSystem block: [:x :t | 3.0 / (2.0 * t * t) + (x / (2.0 * t))]. 
-stepper := RungeKuttaStepper onSystem: system. 
-solver := (ExplicitSolver new) stepper: stepper; system: system; dt: dt. 
+system := PMExplicitSystem block: [:x :t | 3.0 / (2.0 * t * t) + (x / (2.0 * t))]. 
+stepper := PMRungeKuttaStepper onSystem: system. 
+solver := (EPMxplicitSolver new) stepper: stepper; system: system; dt: dt. 
 solver solve: system startState: 0 startTime: 1 endTime: 10
 ```
 Every time, you need to solve an ODE, you will need to setup three different object: a system that represent an or a set of ODEs, a stepper that deals with the method that will be used to solve your ODE and finally a solver.
 
-With the ExplicitSystem block you can represent as a function of 2 arguments (t and x), the rhs (right hand side) of the differential equation: dx/dt = f(x,t).
+With the PMExplicitSystem block you can represent as a function of 2 arguments (t and x), the rhs (right hand side) of the differential equation: dx/dt = f(x,t).
 
 Let's try to do plot the behavior of an [compartimental model in epidemiology](https://en.wikipedia.org/wiki/Compartmental_models_in_epidemiology) like SIR: 
 
