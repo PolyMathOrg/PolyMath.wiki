@@ -25,15 +25,15 @@ Let's try to do plot the behavior of an [compartimental model in epidemiology](h
 dt := 1.0.
 beta := 0.01.
 gamma := 0.1.
-system := ExplicitSystem block: [ :x :t| |c|
+system := PMExplicitSystem block: [ :x :t| |c|
 	 c := Array new: 3.
 	 c at: 1 put: (beta negated) * (x at: 1) * (x at: 2).
 	 c at: 2 put: (beta * (x at: 1) * (x at: 2)) - (gamma * (x at: 2)).
 	 c at: 3 put: gamma * (x at: 2).
 	 c
 	 ].
-stepper := RungeKuttaStepper onSystem: system.
-solver := (ExplicitSolver new) stepper: stepper; system: system; dt: dt.
+stepper := PMRungeKuttaStepper onSystem: system.
+solver := (PMExplicitSolver new) stepper: stepper; system: system; dt: dt.
 state := #(99 1 0).
 values := (0.0 to: 200.0 by: dt) collect: [ :t| state := stepper doStep: state 
                                                           time: t stepSize: dt ].
