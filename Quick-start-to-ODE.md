@@ -106,32 +106,20 @@ sigma := 10.0.
 r := 28.
 b := 8.0/3.0.
 dt := 0.01.
-system := ExplicitSystem
+system := PMExplicitSystem
 block: [:x :t | | c |
    c:= Array new: 3.
    c at: 1 put: sigma * ((x at: 2) - (x at: 1)).
    c at: 2 put: r * (x at: 1) - (x at: 2) - ((x at: 1) * (x at: 3)).
    c at: 3 put: (b negated * (x at: 3) + ((x at: 1) * (x at: 2))).
    c].
-stepper := RungeKuttaStepper onSystem: system.
-solver := (ExplicitSolver new) stepper: stepper; system: system; dt: dt.
+stepper := PMRungeKuttaStepper onSystem: system.
+solver := (PMExplicitSolver new) stepper: stepper; system: system; dt: dt.
 state := #(10.0 10.0 10.0).
 
 values := (0.0 to: 100.0 by: dt) collect:[:t |
    state := stepper doStep: state time: t stepSize: dt.
    state].
-```
-
-We can try to visualize the result by using GraphET:
-```Smalltalk
-diag := GETDiagramBuilder new.
-(diag scatterplot)
-   models: values;
-   x: [: v | v at: 1 ];
-   y: [: v | v at: 2 ];
-   regularAxis;
-   dotSize: 1.
-diag open
 ```
 
 As there are different case what value to write for `system`, `stepper` and `solver` here you have a hint:
