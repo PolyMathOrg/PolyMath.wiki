@@ -101,7 +101,6 @@ Let's try to implement the [Lorenz attractor](https://en.wikipedia.org/wiki/Lore
 ![](https://upload.wikimedia.org/math/b/0/e/b0ea9119f6aaa31302164c4212cce72d.png)
 
 ```Smalltalk
-| solver stepper system dt sigma r b state values diag|
 sigma := 10.0.
 r := 28.
 b := 8.0/3.0.
@@ -120,6 +119,16 @@ state := #(10.0 10.0 10.0).
 values := (0.0 to: 100.0 by: dt) collect:[:t |
    state := stepper doStep: state time: t stepSize: dt.
    state].
+
+grapher := RTGrapher new.
+dataSet := RTData new.
+dataSet dotShape ellipse size:1; color: (Color red alpha: 0.2).
+dataSet
+	points: values;
+	x: [:v | v at: 1];
+	y: [:v | v at: 2].
+grapher add: dataSet.
+grapher.
 ```
 
 As there are different case what value to write for `system`, `stepper` and `solver` here you have a hint:
