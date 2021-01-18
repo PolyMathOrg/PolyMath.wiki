@@ -122,11 +122,11 @@ values := (0.0 to: 100.0 by: dt) collect:[:t |
 
 grapher := RTGrapher new.
 dataSet := RTData new.
-dataSet dotShape ellipse size:1; color: (Color red alpha: 0.2).
+dataSet dotShape ellipse size:1; color: (Color red alpha: 0.5).
 dataSet
 	points: values;
-	x: [:v | v at: 1];
-	y: [:v | v at: 2].
+	x: [:v | v at: 2];
+	y: [:v | v at: 3].
 grapher add: dataSet.
 grapher.
 ```
