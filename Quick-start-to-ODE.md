@@ -49,28 +49,52 @@ grapher
 
 We use Roassal 2 to plot the S curve.
 
-For a composite diagram of S (blue), I (red) and R (green)
-
-![S, I, R evolutionary diagrams](http://i68.photobucket.com/albums/i5/clairsang/ScreenShot2014-07-23at24051PM_zps149de270.png )
+For the three curves: S (blue), I (red) and R (green)
 
 ```Smalltalk
-|colors|
-diag := OrderedCollection new.
-colors := Array with: Color blue with: Color red with: Color green.
-1 to: 3 do: [ :i|
-	diag add: 
-		((GETLineDiagram new)
-			models: (1 to: 200 by: 1);
-			y: [ :x| (values at: x) at: i ];
-			color: (colors at: i))
-	 ].
-builder := (GETDiagramBuilder new).
-builder compositeDiagram 
-	xAxisLabel: 'Time in days';
-	yAxisLabel: 'Number of Individuals';
-	regularAxis;
-	diagrams: diag.
-builder open.
+|solver state system dt beta gamma values stepper grapher dataSet|
+dt := 1.0.
+beta := 0.01.
+gamma := 0.1.
+system := PMExplicitSystem block: [ :x :t| {
+	(beta negated) * (x at: 1) * (x at: 2).
+	(beta * (x at: 1) * (x at: 2)) - (gamma * (x at: 2)).
+	gamma * (x at: 2).
+	}].
+stepper := PMRungeKuttaStepper onSystem: system.
+solver := (PMExplicitSolver new) stepper: stepper; system: system; dt: dt.
+state := #(99 1 0).
+values := (0.0 to: 60.0 by: dt) collect: [ :t| state := stepper doStep: state 
+                                                          time: t stepSize: dt. {t. state at:1. state at:2. state at:3}].
+
+values.
+grapher := RTGrapher new.
+
+dataSet := RTData new.
+dataSet noDot.
+dataSet points: values;
+	x: [:v| v at:1];
+	y: [:v| v at:2].
+dataSet connectColor: (Color green).
+grapher add: dataSet.
+
+dataSet := RTData new.
+dataSet noDot.
+dataSet points: values;
+	x: [:v| v at:1];
+	y: [:v| v at:3].
+dataSet connectColor: (Color red).
+grapher add: dataSet.
+
+dataSet := RTData new.
+dataSet noDot.
+dataSet points: values;
+	x: [:v| v at:1];
+	y: [:v| v at:4].
+dataSet connectColor: (Color blue).
+grapher add: dataSet.
+
+grapher
 ```
 Let's try to implement the [Lorenz attractor](https://en.wikipedia.org/wiki/Lorenz_attractor) as the a set of 3 differential equations, that we will solved with a Runge-Kutta solver:
 
