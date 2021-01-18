@@ -21,38 +21,34 @@ Let's try to do plot the behavior of an [compartimental model in epidemiology](h
 ![](https://upload.wikimedia.org/math/4/3/2/432aba5b1f6f90b98d272d55e9a85ae4.png)
 
 ```Smalltalk
-|solver state system dt beta gamma values stepper diag|
+|solver state system dt beta gamma values stepper grapher dataSet|
 dt := 1.0.
 beta := 0.01.
 gamma := 0.1.
-system := PMExplicitSystem block: [ :x :t| |c|
-	 c := Array new: 3.
-	 c at: 1 put: (beta negated) * (x at: 1) * (x at: 2).
-	 c at: 2 put: (beta * (x at: 1) * (x at: 2)) - (gamma * (x at: 2)).
-	 c at: 3 put: gamma * (x at: 2).
-	 c
-	 ].
+system := PMExplicitSystem block: [ :x :t| {
+	(beta negated) * (x at: 1) * (x at: 2).
+	(beta * (x at: 1) * (x at: 2)) - (gamma * (x at: 2)).
+	gamma * (x at: 2).
+	}].
 stepper := PMRungeKuttaStepper onSystem: system.
 solver := (PMExplicitSolver new) stepper: stepper; system: system; dt: dt.
 state := #(99 1 0).
 values := (0.0 to: 200.0 by: dt) collect: [ :t| state := stepper doStep: state 
-                                                          time: t stepSize: dt ].
+                                                          time: t stepSize: dt. t@(state at:1)].
+
+grapher := RTGrapher new.
+dataSet := RTData new.
+dataSet noDot.
+dataSet points: values;
+	x: #x;
+	y: #y.
+dataSet connectColor: (Color blue).
+grapher add: dataSet.
+grapher
 ```
 
-Using Graph-ET for visualising the infectious evolutionary diagram:
+We use Roassal 2 to plot the S curve.
 
-For only one diagram:
-
-![Infectious Evolutionary Diagram](http://i68.photobucket.com/albums/i5/clairsang/ScreenShot2014-07-23at23219PM_zps92e4d0d8.png )
-
-```Smalltalk
-diag := GETDiagramBuilder new.
-diag lineDiagram 
-	models: (1 to: 200 by: 1);
-	y: [ :x| (values at: x) at: 2 ];
-	regularAxis.
-diag open.
-```
 For a composite diagram of S (blue), I (red) and R (green)
 
 ![S, I, R evolutionary diagrams](http://i68.photobucket.com/albums/i5/clairsang/ScreenShot2014-07-23at24051PM_zps149de270.png )
