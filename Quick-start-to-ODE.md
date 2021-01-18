@@ -62,12 +62,10 @@ system := PMExplicitSystem block: [ :x :t| {
 	gamma * (x at: 2).
 	}].
 stepper := PMRungeKuttaStepper onSystem: system.
-solver := (PMExplicitSolver new) stepper: stepper; system: system; dt: dt.
+solver := (PMAB4Solver new) stepper: stepper; system: system; dt: dt.
 state := #(99 1 0).
 values := (0.0 to: 60.0 by: dt) collect: [ :t| state := stepper doStep: state 
                                                           time: t stepSize: dt. {t. state at:1. state at:2. state at:3}].
-
-values.
 grapher := RTGrapher new.
 
 dataSet := RTData new.
