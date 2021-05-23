@@ -59,21 +59,17 @@ higher than the standardDeviation of the underlying data"
 ```
 Lets have a look at the density:
 ```Smalltalk
-b := RTGrapher new.
-ds := RTDataSet new.
-ds noDot.
-ds points: (-0.24 to: 1.24 by:0.002).
-ds y: [:i|k value: i].
-ds connectColor: (Color blue).
-b add: ds.
-ds := RTDataSet new.
-ds noDot.
-ds points: (-0.24 to: 1.24 by:0.002).
-ds y: [:i|density value: i].
-ds connectColor: (Color black).
-b add: ds.
-b build.
-b view openWithMenu . 
+plt := RSChart new.
+x := -0.24 to:1.24 count: 100.
+p1 := RSLinePlot new x: x y: (x collect: [:each| k value: each]).
+plt addPlot: p1.
+
+p2:= RSLinePlot new x:x y: (x collect: [:each| density value: each]).
+plt addPlot: p2.
+
+plt addDecoration: RSHorizontalTick new.
+plt addDecoration: RSVerticalTick new.
+plt
 ```
 ![kernelsmoothf1](wikifiles/ksd1.png)<br>
 or the cdf:
