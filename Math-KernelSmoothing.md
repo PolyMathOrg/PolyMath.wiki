@@ -39,20 +39,25 @@ after this short digression let us proceed with `PMKernelSmoothedDensity`. since
 
 hence let us now assume we know **nothing** about the underlying distribution, and lets continue with this nonsense-example and see what we get, when we make a `PMKernelSmoothedDensity` out of these data:
 ```Smalltalk
-kk := PMKernelSmoothedDensity fromData: data.
+k := PMKernelSmoothedDensity fromData: data.
 "KernelSmoothedDistribution (dataSize: 1000 kernel: 'normal' bandWidth: 0.06642325603894135)"
 ```
 with this we can do almost everything, that we can do with a ProbabilityDensity:
 ```Smalltalk
-k average.		"--> 0.506225620589324"
-data average.	"--> 0.5062256205893245"
+k average.
+"0.5015623721208247"
+data average.
+"0.5015623721208246"
 "they are the same, well, occasionaly there are tiny rounding errors"
-k standardDeviation .	"--> 0.29919801632753457"
-data stdev .				"--> 0.29183349286043725"
+
+k standardDeviation.
+"0.29036725454021733"
+data stdev.
+"0.28322009331774073"				
 "the standardDeviation of a KernelSmoothedDensity is always a little bit 
 higher than the standardDeviation of the underlying data"
 ```
-lets have a look at the density:
+Lets have a look at the density:
 ```Smalltalk
 b := RTGrapher new.
 ds := RTDataSet new.
