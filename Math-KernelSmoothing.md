@@ -6,25 +6,25 @@ data := (1 to: 1000) collect: [:each| r next]
 ```
 of course we know that these data follow a uniform distribution and knowing this we could construct a very good density, lets do that first:
 ```Smalltalk
-h:=DhbHistogram new.
-data do:[:x|h accumulate: x].
-hd:=DhbHistogrammedDistribution histogram: h.
-density:= DhbUniformDistribution from: 0 to: 1."just for comparing purposes"
-b := RTGrapher new.
-ds := RTDataSet new.
-ds noDot.
-ds points: (-0.24 to: 1.24 by:0.002).
-ds y: [:i|hd value: i].
-ds connectColor: (Color gray).
-b add: ds.
-ds := RTDataSet new.
-ds noDot.
-ds points: (-0.24 to: 1.24 by:0.002).
-ds y: [:i|density value: i].
-ds connectColor: (Color black).
-b add: ds.
-b build.
-b view openWithMenu . 
+
+h := PMHistogram new.
+data do:[:each| h accumulate: each].
+
+hd:= PMHistogrammedDistribution histogram: h.
+density:= PMUniformDistribution from: 0 to: 1."just for comparing purposes"
+
+plt := RSChart new.
+x := -0.24 to:1.24 count: 100.
+p1 := RSLinePlot new x: x y: (x collect: [:each| hd value: each]).
+"p1 color: Color gray."
+plt addPlot: p1.
+
+p2:= RSLinePlot new x:x y: (x collect: [:each| density value: each]).
+"p2 color: Color black."
+plt addPlot: p2.
+plt addDecoration: RSHorizontalTick new.
+plt addDecoration: RSVerticalTick new.
+plt
 ```
 ![kernelsmooth0](wikifiles/ksd0.png)<br>
 this density is very wiggly and its jumps can make it difficult to use. knowing that it follows a uniform distribution we can make of course this:
