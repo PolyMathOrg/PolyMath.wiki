@@ -24,8 +24,8 @@ plt addDecoration: RSHorizontalTick new.
 plt addDecoration: RSVerticalTick new.
 plt
 ```
+<img width="615" alt="kernelsmooth0" src="https://user-images.githubusercontent.com/327334/119247035-1f18e080-bbb9-11eb-946d-6396a7c76906.png">
 
-![kernelsmooth0](wikifiles/ksd0.png)<br>
 this density is very wiggly and its jumps can make it difficult to use. knowing that it follows a uniform distribution we can make of course this:
 ```Smalltalk
 ud:= DhbUniformDistribution fromHistogram: h."--> 
