@@ -39,9 +39,8 @@ after this short digression let us proceed with `PMKernelSmoothedDensity`. since
 
 hence let us now assume we know **nothing** about the underlying distribution, and lets continue with this nonsense-example and see what we get, when we make a `PMKernelSmoothedDensity` out of these data:
 ```Smalltalk
-k:=KernelSmoothedDensity fromData: data."--> 
-KernelSmoothedDistribution (dataSize: 1000 kernel: 'normal' 
-                            bandWidth: 0.06597473318785621)"
+kk := PMKernelSmoothedDensity fromData: data.
+"KernelSmoothedDistribution (dataSize: 1000 kernel: 'normal' bandWidth: 0.06642325603894135)"
 ```
 with this we can do almost everything, that we can do with a ProbabilityDensity:
 ```Smalltalk
