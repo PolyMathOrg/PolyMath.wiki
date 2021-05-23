@@ -48,7 +48,7 @@ k average.
 "0.5015623721208247"
 data average.
 "0.5015623721208246"
-"they are the same, well, occasionaly there are tiny rounding errors"
+"they are the same, well, occasionally there are tiny rounding errors"
 
 k standardDeviation.
 "0.29036725454021733"
