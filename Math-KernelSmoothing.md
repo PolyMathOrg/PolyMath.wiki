@@ -1,8 +1,8 @@
 if you have some data and want to estimate its density without making assumptions about the form of the underlying distribution, iow if you want a non-parametric estimation you can use KernelSmoothedDensity. you could also use a histogram, but this has the drawback that the density of a histogram is not continuous and rough, a KernelSmoothedDensity is in a way a smoothed continuous histogram.
 let's make an example:
 ```Smalltalk
-r:=Random new.
-data:=(Array new:1000)collect: [:x| r next].
+r := Random new.
+data := (1 to: 1000) collect: [:each| r next]
 ```
 of course we know that these data follow a uniform distribution and knowing this we could construct a very good density, lets do that first:
 ```Smalltalk
