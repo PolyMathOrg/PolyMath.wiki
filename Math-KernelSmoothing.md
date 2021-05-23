@@ -33,11 +33,11 @@ ud := PMUniformDistribution fromHistogram: h
 ```
 a distribution which conforms very well with variable`density` which obviously is "Uniform distribution( 0, 1)".
 
-btw this method to estimate a distribution via `fromHistogram:` is a rather general one implemented for most `PMProbabilityDensities`, it just estimates the distribution parameters from the histogram parameters, hence it is fast and simple but it does not necessarily work as fine as it works for uniform distributions. in more complicated cases there are `PMLeastSquareFit` and `PMMaximumLikelihoodHistogramFit` (see the [Dhb-book](https://github.com/SquareBracketAssociates/NumericalMethods/releases)), or for special fitting procedures one can also use [FunctionFit](https://github.com/SergeStinckwich/SciSmalltalk/wiki/Math-FunctionFit). i have not implemented `KernelSmoothedDensity>>fromHistogram:` because, if one has a PMHistogram one usually also has the original data, and the result is more exact with the original data, although calculation via a histogram would be faster; perhaps i should also implement `fromHistogram:` for big-sized data, since then calculation via the data will be slow, much slower than the calculation via binned data from the histogram.
+btw this method to estimate a distribution via `fromHistogram:` is a rather general one implemented for most `PMProbabilityDensities`, it just estimates the distribution parameters from the histogram parameters, hence it is fast and simple but it does not necessarily work as fine as it works for uniform distributions. in more complicated cases there are `PMLeastSquareFit` and `PMMaximumLikelihoodHistogramFit` (see the [Dhb-book](https://github.com/SquareBracketAssociates/NumericalMethods/releases)), or for special fitting procedures one can also use [FunctionFit](https://github.com/SergeStinckwich/SciSmalltalk/wiki/Math-FunctionFit). I have not implemented `KernelSmoothedDensity>>fromHistogram:` because, if one has a PMHistogram one usually also has the original data, and the result is more exact with the original data, although calculation via a histogram would be faster; perhaps i should also implement `fromHistogram:` for big-sized data, since then calculation via the data will be slow, much slower than the calculation via binned data from the histogram.
 
-after this short digression let us proceed with KernelSmoothedDensity. since we know that the underlying density is **not** continuous, it theoretically does not make sense to make a continuous KernelSmoothedDensity out of it, but i think it is instructive to see how KernelSmoothedDensity deals with the discontinuities of the distribution at 0 and 1. 
+after this short digression let us proceed with `PMKernelSmoothedDensity`. since we know that the underlying density is **not** continuous, it theoretically does not make sense to make a continuous `PMKernelSmoothedDensity` out of it, but i think it is instructive to see how `PMKernelSmoothedDensity` deals with the discontinuities of the distribution at 0 and 1. 
 
-hence let us now assume we know **nothing** about the underlying distribution, and lets continue with this nonsense-example and see what we get, when we make a KernelSmoothedDensity out of these data:
+hence let us now assume we know **nothing** about the underlying distribution, and lets continue with this nonsense-example and see what we get, when we make a `PMKernelSmoothedDensity` out of these data:
 ```Smalltalk
 k:=KernelSmoothedDensity fromData: data."--> 
 KernelSmoothedDistribution (dataSize: 1000 kernel: 'normal' 
@@ -91,7 +91,7 @@ b build.
 b view openWithMenu . 
 ```
 ![kernelsmooth2](wikifiles/ksd2.png)<br>
-there are 2 settable parameters in KernelSmoothedDensity: the kernel and the bandwidth.
+there are 2 settable parameters in `PMKernelSmoothedDensity`: the kernel and the bandwidth.
 the kernel defines the smoothing method and can be set via:
 
  - `kernel:` which expects a block with a function, whose integral is 1 and for which f(x)=f(-x)
