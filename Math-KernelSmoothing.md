@@ -28,7 +28,8 @@ plt
 
 this density is very wiggly and its jumps can make it difficult to use. knowing that it follows a uniform distribution we can make of course this:
 ```Smalltalk
-ud := PMUniformDistribution fromHistogram: h "Uniform distribution( 0.002630064020919476, 1.0204437218750617)"
+ud := PMUniformDistribution fromHistogram: h
+"Uniform distribution( 0.002630064020919476, 1.0204437218750617)"
 ```
 a distribution which conforms very well with variable`density` which obviously is "Uniform distribution( 0, 1)".
 
