@@ -36,18 +36,19 @@ state := #(99 1 0).
 values := (0.0 to: 200.0 by: dt) collect: [ :t| state := stepper doStep: state 
                                                           time: t stepSize: dt. t@(state at:1)].
 
-grapher := RTGrapher new.
-dataSet := RTData new.
-dataSet noDot.
-dataSet points: values;
-	x: #x;
-	y: #y.
-dataSet connectColor: (Color blue).
-grapher add: dataSet.
-grapher
+plt := RSChart new.
+x := values collect:#x.
+y := values collect: #y.
+
+p := RSLinePlot new x: x y: y.
+plt addPlot: p.
+
+plt addDecoration: RSHorizontalTick new.
+plt addDecoration: RSVerticalTick new.
+plt
 ```
 
-We use Roassal 2 to plot the S curve.
+We use Roassal3, to plot the S curve.
 
 For the three curves: S (blue), I (red) and R (green)
 
