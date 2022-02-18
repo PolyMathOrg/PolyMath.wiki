@@ -36,7 +36,7 @@ values := (0.0 to: 75.0 by: dt) collect: [ :t| state := stepper doStep: state
                                                           time: t stepSize: dt. t@(state at:2)].
 
 plt := RSChart new.
-x := values collect:#x.
+x := values collect: #x.
 y := values collect: #y.
 
 p := RSLinePlot new x: x y: y.
