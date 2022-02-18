@@ -1,7 +1,6 @@
 The following code shows how to obtain the numerical solution of a simple one-dimensional ODE. Note the configuration of the stepper type showing the flexibility of the library. We solve the simple ODE x' = 3/(2t^2) + x/(2t) with initial condition x(1) = 0 and step size 0.1.
 
-```smalltalk
-|dt system stepper solver| 
+```Smalltalk
 dt := 0.1. 
 system := PMExplicitSystem block: [:x :t | 3.0 / (2.0 * t * t) + (x / (2.0 * t))]. 
 stepper := PMRungeKuttaStepper onSystem: system. 
