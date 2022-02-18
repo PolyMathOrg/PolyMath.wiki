@@ -11,6 +11,8 @@ Every time, you need to solve an ODE, you will need to setup three different obj
 
 With the PMExplicitSystem block you can represent as a function of 2 arguments (t and x), the rhs (right hand side) of the differential equation: dx/dt = f(x,t).
 
+The analytic solution is x(t) = sqrt(t) - 1/t
+
 Let's try to do plot the behavior of an [compartimental model in epidemiology](https://en.wikipedia.org/wiki/Compartmental_models_in_epidemiology) like SIR: 
 
 ![](https://upload.wikimedia.org/math/9/1/c/91cf603d0e9a6b1155a6f93801572a0f.png)
