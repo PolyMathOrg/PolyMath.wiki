@@ -21,7 +21,6 @@ Let's try to do plot the behavior of an [compartimental model in epidemiology](h
 ![](https://upload.wikimedia.org/math/4/3/2/432aba5b1f6f90b98d272d55e9a85ae4.png)
 
 ```Smalltalk
-|solver state system dt beta gamma values stepper grapher dataSet|
 dt := 1.0.
 beta := 0.01.
 gamma := 0.1.
@@ -33,8 +32,8 @@ system := PMExplicitSystem block: [ :x :t| {
 stepper := PMRungeKuttaStepper onSystem: system.
 solver := (PMExplicitSolver new) stepper: stepper; system: system; dt: dt.
 state := #(99 1 0).
-values := (0.0 to: 200.0 by: dt) collect: [ :t| state := stepper doStep: state 
-                                                          time: t stepSize: dt. t@(state at:1)].
+values := (0.0 to: 75.0 by: dt) collect: [ :t| state := stepper doStep: state 
+                                                          time: t stepSize: dt. t@(state at:2)].
 
 plt := RSChart new.
 x := values collect:#x.
@@ -45,7 +44,7 @@ plt addPlot: p.
 
 plt addDecoration: RSHorizontalTick new.
 plt addDecoration: RSVerticalTick new.
-plt
+plt open
 ```
 
 We use Roassal3, to plot the S curve.
