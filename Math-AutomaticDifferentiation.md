@@ -31,14 +31,15 @@ just to check this result, it is:<br>
 this result is not too different. 
 
 For the following visualization you'd need to have Roassal2 loaded which can be found at http://www.smalltalkhub.com/#!/~ObjectProfile/Roassal2.
-lets differentiate the error function (of Math-DHB-Numerical) and see whether we get the normal distribution. normally you can use the errorFunction like this:
+
+Lets differentiate the error function (of Math-Numerical) and see whether we get the normal distribution. normally you can use the errorFunction like this:
 ```Smalltalk
 3 errorFunction ."--> 0.9986500327777648"
 ```
-but since i have not implemented `errorFunction` for dual numbers (i guess its unnecessary), i've to use a trick, that is unproblematic since DhbErfApproximation has a unique instance:
+but since i have not implemented `errorFunction` for dual numbers (i guess its unnecessary), i've to use a trick, that is unproblematic since PMErfApproximation has a unique instance:
 ```Smalltalk
-g:=[:x| DhbErfApproximation new value: x]. 
-h:=DhbNormalDistribution new.
+g:=[:x| PMErfApproximation new value: x]. 
+h:=PMNormalDistribution new.
 b := RTGrapher new.
 ds := RTDataSet new.
 ds noDot.
